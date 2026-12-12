@@ -6,9 +6,9 @@ import pymysql
 
 def run():
     # 2.创建连接对象
-    conn = pymysql.connect(host='192.168.94.131',
+    conn = pymysql.connect(host='127.0.0.1',
                            port=3306,
-                           user='huangzhen',
+                           user='user',
                            password='root',
                            database='stu',
                            charset='utf8')

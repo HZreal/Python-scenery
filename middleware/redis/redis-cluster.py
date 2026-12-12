@@ -7,9 +7,9 @@ from rediscluster import RedisCluster
 
 # redis集群的某几个节点
 nodes = [
-    {'host': '192.168.94.131', 'port': '7000'},
-    {'host': '192.168.94.131', 'port': '7001'},
-    {'host': '192.168.94.131', 'port': '7002'}
+    {'host': '127.0.0.1', 'port': '7000'},
+    {'host': '127.0.0.1', 'port': '7001'},
+    {'host': '127.0.0.1', 'port': '7002'}
 ]
 
 

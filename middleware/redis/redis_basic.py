@@ -6,7 +6,7 @@ import redis
 def connect_redis():
     # 在连接/获取外接资源的时候一定要注意使用try
     try:
-        # r = redis.Redis(host='192.168.94.131', port=6379, db=0)   # 参数可不写，默认
+        # r = redis.Redis(host='127.0.0.1', port=6379, db=0)   # 参数可不写，默认
 
         # password仅在redis配置了requirepass时使用，无需用户名   https://redis.io/commands/AUTH
         # username仅在redis6.0版本以后且设置ACL时才使用        https://redis.io/topics/acl

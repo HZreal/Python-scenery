@@ -3,9 +3,9 @@ import pymysql
 
 def run():
     conn = pymysql.connect(
-        host='192.168.94.131',
+        host='127.0.0.1',
         port=3306,
-        user='huangzhen',
+        user='user',
         password='root',
         database='stu',
         charset='utf8'

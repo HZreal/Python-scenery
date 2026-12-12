@@ -8,9 +8,9 @@ def run():
     # connect = Connection = Connect  本质上是一个函数，任意一个都可以创建一个连接对象
     # pymysql.connect或者pymysql.Connect或者pymysql.Connection都可
     conn = pymysql.connect(
-        host='192.168.94.131',
+        host='127.0.0.1',
         port=3306,
-        user='huangzhen',
+        user='user',
         password='root',
         database='stu',
         charset='utf8'
@@ -71,7 +71,7 @@ class OperateMysql():
         self.conn.close()
 
 def run1():
-    config = {'host': '192.168.94.131', 'port': 3306, 'user': 'huangzhen', 'password': 'root', 'database': 'stu', 'charset': 'utf8'}
+    config = {'host': '127.0.0.1', 'port': 3306, 'user': 'user', 'password': 'root', 'database': 'stu', 'charset': 'utf8'}
     conn = OperateMysql(config)
     sql = 'select * from student where id=%s;'
     params = ['1']
@@ -95,7 +95,7 @@ class DoMysql():
         self.conn.close()
 
 def run2():
-    config = {'host': '192.168.94.131', 'port': 3306, 'user': 'huangzhen', 'password': 'root', 'database': 'stu', 'charset': 'utf8'}
+    config = {'host': '127.0.0.1', 'port': 3306, 'user': 'user', 'password': 'root', 'database': 'stu', 'charset': 'utf8'}
     sql = 'select * from student where id=%s;'
     params = ['1']
     with DoMysql(config) as cursor:
@@ -109,7 +109,7 @@ class Singleton(object):
     def __new__(cls, *args, **kwargs):
         if not hasattr(cls, '_instance'):
             cls._instance = super(Singleton, cls).__new__(cls, *args, **kwargs)
-            conn = pymysql.connect(host='192.168.94.131', port=3306, user='huangzhen', password='root', database='stu', charset='utf8')
+            conn = pymysql.connect(host='127.0.0.1', port=3306, user='user', password='root', database='stu', charset='utf8')
             cls._instance.db = conn
         return cls._instance
 
@@ -133,7 +133,7 @@ class KeepLongConnect(object):
         try:
             self.conn.ping()          # Check if the server is alive.
         except Exception:
-            self.conn = pymysql.connect(host='192.168.94.131', port=3306, user='huangzhen', password='root', database='stu', charset='utf8')
+            self.conn = pymysql.connect(host='127.0.0.1', port=3306, user='user', password='root', database='stu', charset='utf8')
 
     def exec(self, sql, params):
         with self.conn.cursor as cursor:
@@ -141,7 +141,7 @@ class KeepLongConnect(object):
             ret = cursor.fetchall()
 
 def run4():
-    conn = pymysql.connect(host='192.168.94.131', port=3306, user='huangzhen', password='root', database='stu', charset='utf8')
+    conn = pymysql.connect(host='127.0.0.1', port=3306, user='user', password='root', database='stu', charset='utf8')
     KeepLongConnect(conn).test_connect()
 
 
